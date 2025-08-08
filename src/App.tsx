@@ -302,13 +302,15 @@ export default function App() {
           }}
         >
           <div
-            className="rounded-md border-2 shadow-lg"
+            className="rounded-md border-2 shadow-lg flex items-center justify-center"
             style={{
               height: draggingCard.height,
               background: draggingCard.color,
               borderColor: `color-mix(in oklch, ${draggingCard.color} 85%, black)`,
             }}
-          />
+          >
+          <span>{draggingCard.id.split('-')[1]}</span>
+          </div>
         </div>
       )}
     </div>
@@ -362,7 +364,7 @@ function Column(props: ColumnProps) {
             <div
               key={card.id}
               ref={registerCardRef(card.id)}
-              className="select-none rounded-md shadow-sm border-2"
+              className="select-none rounded-md shadow-sm border-2 flex items-center justify-center cursor-grab active:cursor-grabbing"
               style={{
                 height: card.height,
                 background: card.color,
@@ -371,7 +373,9 @@ function Column(props: ColumnProps) {
                 borderColor: `color-mix(in oklch, ${card.color} 85%, black)`,
               }}
               onPointerDown={(e) => onPointerDown(e, card.id, columnId)}
-            />
+            >
+              <span>{card.id.split('-')[1]}</span>
+            </div>
             {idx === cards.length - 1 &&
               props.insertionIndex === cards.length &&
               (props.insertionHeight ?? 0) > 0 && (
