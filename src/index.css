@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+.spotlight-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    170px 170px at var(--spot-x, -999px) var(--spot-y, -999px),
+    rgba(0, 0, 0, 0) 0,
+    rgba(0, 0, 0, 0) 170px,
+    rgba(2, 6, 23, 0.14) 195px,
+    rgba(2, 6, 23, 0.28) 220px,
+    rgba(2, 6, 23, 0.45) 245px,
+    rgba(2, 6, 23, 0.62) 270px
+  );
+  z-index: 40;
+}
+
+.animate-height {
+  transition: height 180ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 150ms ease;
+}
