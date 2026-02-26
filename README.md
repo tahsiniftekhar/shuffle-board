@@ -1,69 +1,47 @@
-# React + TypeScript + Vite
+# Shuffle Board Challenge
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A drag-and-drop card shuffling application built with modern React and TypeScript. Implements fluid interactions with pointer event handling and dynamic state management.
 
-Currently, two official plugins are available:
+![shuffle board](<./public/shuffle-board.png>)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Core Features & Implementation
 
-## Expanding the ESLint configuration
+- **Pointer Event Capture** — Uses `setPointerCapture()` for precision drag tracking with offset calculations
+- **Smart Drop Detection** — Calculates insertion index by comparing pointer position against cumulative card heights and gaps
+- **Smooth Animations** — `requestAnimationFrame` interpolation (35% easing) for drop-target height transitions
+- **Discriminated Union Types** — Drag state modeled as discriminated union for exhaustive type checking
+- **Synchronized Batching** — `flushSync` for atomic state updates during drop operations
+- **Dynamic DOM References** — Map-based card ref management for efficient pointer capture and position queries
+- **Cross-Column Transfer** — Intelligent card reordering between columns with boundary clamping
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Stack
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **React 19** — Hooks-based UI with `useEffect`, `useRef`, `useMemo`
+- **TypeScript 5.8** — Strict type safety with discriminated unions
+- **Vite 7** — Development server with HMR
+- **Tailwind CSS 4** — Production-optimized styling
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+## Setup & Development
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+# Install dependencies
+pnpm install
+
+# Start dev server with HMR
+pnpm run dev
+
+# Type check and build
+pnpm run build
+
+# Lint code
+pnpm run lint
+
+# Preview production build
+pnpm run preview
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Development
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- ESLint configured with TypeScript and React best practices
+- Fast Refresh enabled for instant HMR feedback
+- Type-aware build with `tsc` for production
